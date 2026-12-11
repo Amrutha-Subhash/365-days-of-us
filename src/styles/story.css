@@ -1,0 +1,231 @@
+/* ═══════════════════ THE STICKMAN FILM ═══════════════════ */
+.film { max-width: 900px; margin: 0 auto; }
+.film__stage {
+  position: relative;
+  aspect-ratio: 800 / 440;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgb(232 216 197 / 0.9);
+  box-shadow: var(--shadow-paper);
+}
+.film__stage.is-resetting *,
+.film__stage.is-resetting *::before,
+.film__stage.is-resetting *::after { transition: none !important; }
+
+.film__sky { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s var(--ease); }
+.film__sky--day { background: linear-gradient(180deg, #fdf5ec, #f6e5d8); }
+.film__sky--dusk { background: linear-gradient(180deg, #fadccc, #f6c3b2 60%, #eeaa94); }
+.film__sky--night { background: linear-gradient(180deg, #3a0f08, #6e1c0e 65%, #b3311d); }
+.film__sky--evening { background: radial-gradient(ellipse at 80% 70%, rgb(255 217 160 / 0.55), transparent 55%), linear-gradient(180deg, #f8dcbc, #f0c4a8 55%, #f0aa92); }
+.sky-day .film__sky--day,
+.sky-dusk .film__sky--dusk,
+.sky-night .film__sky--night,
+.sky-evening .film__sky--evening { opacity: 1; }
+
+.film__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: filter 2s; }
+.film__world { transform-origin: 520px 318px; transition: transform 2.6s var(--ease-soft); }
+.is-portrait .film__world { transform: scale(1.5); }
+.is-portrait .film__svg { filter: sepia(0.15) saturate(1.05); }
+
+.film__ground { fill: rgb(112 83 75 / 0.13); transition: fill 1.6s; }
+.sky-night .film__ground { fill: rgb(0 0 0 / 0.28); }
+
+/* shared show/hide */
+.film__moon,
+.film__bubbles,
+.film__calendar,
+.film__special,
+.film__clock,
+.film__bigheart,
+.film__hugheart,
+.film__cake,
+.film__bench,
+.film__phoneglow { opacity: 0; transition: opacity 0.9s var(--ease); }
+.film__moon.is-on,
+.film__bubbles.is-on,
+.film__calendar.is-on,
+.film__special.is-on,
+.film__clock.is-on,
+.film__bigheart.is-on,
+.film__hugheart.is-on,
+.film__cake.is-on,
+.film__bench.is-on,
+.film__phoneglow.is-on { opacity: 1; }
+
+/* ─── stick figures ─── */
+.stick { --fig: var(--brown); --head: #fffaf2; transition: transform 2.6s cubic-bezier(0.45, 0.05, 0.35, 1); }
+.stick--her { --fig: var(--burgundy); }
+.sky-night .stick--him { --fig: #f1dccf; --head: #4a160c; }
+.sky-night .stick--her { --fig: var(--blush); --head: #4a160c; }
+.stick__line { fill: none; stroke: var(--fig); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; transition: stroke 1.4s; }
+.stick__head { fill: var(--head); stroke: var(--fig); stroke-width: 3; transition: fill 1.4s, stroke 1.4s; }
+.stick__hair { fill: none; stroke: var(--fig); stroke-width: 2.6; stroke-linecap: round; }
+.stick__dress { fill: var(--fig); opacity: 0.85; }
+.stick__eye { fill: var(--fig); }
+.stick__smile { fill: none; stroke: var(--fig); stroke-width: 1.4; stroke-linecap: round; }
+.stick__phone { fill: var(--fig); }
+.stick__label { font-family: var(--hand); font-size: 26px; fill: var(--fig); }
+.stick__leg { transform-box: fill-box; transform-origin: 50% 0; }
+.stick__leg--a { transform: rotate(12deg); }
+.stick__leg--b { transform: rotate(-12deg); }
+.stick.is-walking .stick__leg--a { animation: legA 0.5s ease-in-out infinite alternate; }
+.stick.is-walking .stick__leg--b { animation: legB 0.5s ease-in-out infinite alternate; }
+@keyframes legA { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+@keyframes legB { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+
+.film__phoneglow circle { fill: #ffe6c4; opacity: 0.5; filter: blur(5px); }
+
+/* ─── messages ─── */
+.bubble rect { fill: var(--paper); stroke: var(--rose); stroke-width: 1.5; transition: fill 0.8s; }
+.bubble circle { fill: var(--rose); }
+.film__bubbles.is-special .bubble rect { fill: var(--blush); }
+.bubble--right { animation: msgRight 2.8s ease-in-out infinite; }
+.bubble--left { animation: msgLeft 2.8s ease-in-out 1.4s infinite both; }
+.bubble--late { animation-delay: 2.1s; animation-fill-mode: both; }
+@keyframes msgRight {
+  0% { transform: translate(190px, 292px) scale(0.5); opacity: 0; }
+  12%, 88% { opacity: 1; }
+  50% { transform: translate(400px, 215px) scale(1); }
+  100% { transform: translate(610px, 292px) scale(0.5); opacity: 0; }
+}
+@keyframes msgLeft {
+  0% { transform: translate(610px, 292px) scale(0.5); opacity: 0; }
+  12%, 88% { opacity: 1; }
+  50% { transform: translate(400px, 240px) scale(1); }
+  100% { transform: translate(190px, 292px) scale(0.5); opacity: 0; }
+}
+
+/* ─── night ─── */
+.moon { fill: #fff1dc; }
+.moon-cut { fill: #3d0f08; }
+.film__star { font-size: 11px; fill: #ffe6c4; animation: twinkle 3s ease-in-out infinite; }
+
+/* ─── three years ─── */
+.cal__page { fill: var(--paper); stroke: var(--brown); stroke-width: 1.5; }
+.cal__top { fill: var(--burgundy); }
+.cal__ring { fill: var(--brown); }
+.cal__year { font-family: var(--hand); font-size: 32px; fill: var(--burgundy); opacity: 0; }
+.film__calendar.is-on .cal__year--1 { animation: calShow 1.3s var(--ease) 0.3s both; }
+.film__calendar.is-on .cal__year--2 { animation: calShow 1.3s var(--ease) 1.5s both; }
+.film__calendar.is-on .cal__year--3 { animation: calShow 1.3s var(--ease) 2.7s both; }
+.film__calendar.is-on .cal__year--4 { animation: calLast 0.8s var(--ease) 3.9s both; }
+@keyframes calShow {
+  0% { opacity: 0; transform: translateY(8px); }
+  20%, 75% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes calLast { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ─── hearts ─── */
+.heart-fill { fill: var(--rose); }
+.film__special .heart-fill { fill: #f08a6c; }
+.film__bigheart .heart-fill { fill: #f7a084; }
+.film__hugheart .heart-fill { fill: var(--burgundy); }
+.pulse { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.is-on > .pulse { animation: pop 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) both, beatSoft 1.6s ease-in-out 0.8s infinite; }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes beatSoft { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.12); } 40% { transform: scale(1); } }
+.ray { stroke: #ffd9b0; stroke-width: 2.5; stroke-linecap: round; opacity: 0; }
+.film__bigheart.is-on .ray { animation: rays 1.8s ease-out 0.5s infinite; }
+@keyframes rays { 0% { opacity: 0; } 30% { opacity: 0.9; } 100% { opacity: 0; } }
+
+.clock__face { fill: #4a160c; stroke: var(--rose); stroke-width: 1.5; }
+.clock__time { font-family: var(--display); font-size: 38px; font-weight: 600; letter-spacing: 3px; fill: #ffd9b0; }
+.clock__date { font-family: var(--hand); font-size: 24px; fill: var(--blush); }
+
+/* ─── one year ─── */
+.cake__base { fill: #f6e6d4; stroke: var(--brown); stroke-width: 1.5; }
+.cake__icing { fill: none; stroke: var(--rose); stroke-width: 3; stroke-linecap: round; }
+.cake__candle { fill: var(--burgundy); }
+.cake__flame { fill: #ffc77a; transform-box: fill-box; transform-origin: 50% 100%; animation: flame 0.6s ease-in-out infinite alternate; }
+@keyframes flame { from { transform: scaleY(0.85) rotate(-3deg); } to { transform: scaleY(1.1) rotate(3deg); } }
+
+/* ─── the cozy home ─── */
+.film__house { opacity: 0; transform: translateY(16px); transition: opacity 1.4s var(--ease), transform 1.4s var(--ease); }
+.film__house.is-on { opacity: 1; transform: none; }
+.house__wall { fill: #f8ead9; stroke: var(--brown); stroke-width: 2; }
+.house__roof { fill: #c23a22; stroke: var(--burgundy); stroke-width: 2; stroke-linejoin: round; }
+.house__chimney { fill: #8c6c61; }
+.house__window { fill: #ffd79c; stroke: var(--brown); stroke-width: 1.5; filter: drop-shadow(0 0 6px rgb(255 205 130 / 0.9)); }
+.house__frame { fill: none; stroke: var(--brown); stroke-width: 1.3; }
+.house__door { fill: var(--brown); }
+.house__knob { fill: var(--champagne); }
+.house__heart { fill: var(--rose); }
+.house__smoke circle { fill: rgb(255 255 255 / 0.6); animation: smoke 3.2s ease-out infinite; }
+.house__smoke circle:nth-child(2) { animation-delay: 1s; }
+.house__smoke circle:nth-child(3) { animation-delay: 2s; }
+@keyframes smoke { 0% { opacity: 0; transform: translateY(8px); } 30% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-22px); } }
+.film__bench rect { fill: #8c6c61; }
+
+/* ─── pets ─── */
+.pet { opacity: 0; transition: transform 2.4s cubic-bezier(0.4, 0.1, 0.4, 1), opacity 0.8s; }
+.pet.is-on { opacity: 1; }
+.pet--cat { --pet: #6e5650; }
+.pet--dog { --pet: #d4ae86; }
+.pet__body { fill: var(--pet); }
+.pet__ear { fill: #8c6c61; }
+.pet__eye { fill: #2a1a1a; }
+.pet__label { font-family: var(--hand); font-size: 22px; fill: var(--brown); }
+.pet__leg { stroke: var(--pet); stroke-width: 3.4; stroke-linecap: round; }
+.pet__tail { fill: none; stroke: var(--pet); stroke-width: 3.4; stroke-linecap: round; transform-box: fill-box; transform-origin: 100% 100%; animation: tailSway 2.4s ease-in-out infinite alternate; }
+.pet__tail--wag { animation: tailWag 0.35s ease-in-out infinite alternate; }
+@keyframes tailSway { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+@keyframes tailWag { from { transform: rotate(-18deg); } to { transform: rotate(14deg); } }
+
+.film__family-hearts { animation: fadeIn 1.4s var(--ease) 1.6s both; }
+.film__family-hearts .heart-fill { fill: var(--burgundy); opacity: 0.8; }
+
+/* ─── the portrait frame ─── */
+.film__frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s var(--ease) 0.8s;
+  box-shadow:
+    inset 0 0 0 10px var(--paper),
+    inset 0 0 0 12px rgb(232 134 111 / 0.7),
+    inset 0 0 0 17px var(--paper),
+    inset 0 0 0 18px rgb(232 134 111 / 0.4),
+    inset 0 0 90px rgb(179 49 29 / 0.35);
+}
+.film__frame.is-on { opacity: 1; }
+
+.film__play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.film__play:hover:not(:disabled) { transform: translate(-50%, -52%); }
+
+/* ─── captions & controls ─── */
+.film__captions { min-height: 6.5rem; margin-top: 1.4rem; text-align: center; }
+.film__caption {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: clamp(1.55rem, 3.8vw, 2.1rem);
+  line-height: 1.3;
+  color: var(--burgundy);
+  text-wrap: balance;
+  animation: inkIn 1s var(--ease) both;
+}
+.film__finale-1 {
+  max-width: 40ch;
+  margin: 0 auto;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.8vw, 1.45rem);
+  line-height: 1.5;
+  color: var(--brown);
+  text-wrap: balance;
+  animation: inkIn 1.6s var(--ease) 1.8s both;
+}
+.film__finale-2 {
+  margin: 0.8rem 0 0;
+  font-family: var(--script);
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--burgundy);
+  animation: inkIn 1.6s var(--ease) 3.2s both;
+}
+.film__replay { margin-top: 1.4rem; animation: fadeIn 1s var(--ease) 4.2s both; }
+.film__dots { display: flex; justify-content: center; gap: 7px; margin-top: 1.2rem; }
+.film__dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); opacity: 0.3; transition: all 0.4s; }
+.film__dots span.is-past { opacity: 0.65; }
+.film__dots span.is-current { opacity: 1; background: var(--burgundy); transform: scale(1.5); }
